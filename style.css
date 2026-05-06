@@ -1,0 +1,432 @@
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --primary: #1d4ed8;
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.hero {
+  min-height: 42vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(120deg, #1d4ed8 0%, #7c3aed 100%);
+  padding: 3rem 1rem;
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.hero p {
+  margin: 0 auto;
+  max-width: 760px;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.section-title {
+  margin: 2.4rem 0 1.2rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.1rem;
+  padding-bottom: 2.8rem;
+}
+
+.country-card {
+  text-decoration: none;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 18px 30px rgba(15, 23, 42, 0.2);
+}
+
+.country-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.country-card .card-content {
+  padding: 1rem;
+}
+
+.country-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.country-page {
+  animation: fadeIn 0.5s ease;
+}
+
+.country-header {
+  color: #ffffff;
+  padding: 4.2rem 1rem;
+  text-align: center;
+}
+
+.country-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+
+.country-main {
+  margin-top: -1.4rem;
+  padding-bottom: 3rem;
+}
+
+.panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.artists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.artist-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 0.8rem;
+  background: #fcfcfd;
+}
+
+.artist-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.artist-card p {
+  margin: 0.3rem 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+footer {
+  padding: 1.5rem 1rem 2rem;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 38vh;
+  }
+
+  .country-header {
+    padding: 3.2rem 1rem;
+  }
+}
+
+/* ================================
+   Ambiance immersive musique
+   (ajouts non destructifs)
+================================ */
+
+/* Fond global avec image + legere teinte sombre */
+body {
+  background:
+    linear-gradient(rgba(10, 14, 24, 0.72), rgba(10, 14, 24, 0.72)),
+    url("https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1800&q=80") center / cover fixed no-repeat;
+}
+
+/* Lisibilite du contenu principal sur fond photo */
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transitions globales plus fluides */
+a,
+.panel,
+.country-card,
+.artist-card,
+.video-wrapper,
+.back-link {
+  transition: all 0.3s ease;
+}
+
+/* Hero plus dynamique avec profondeur et overlays */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.35), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(29, 78, 216, 0.35), transparent 45%),
+    linear-gradient(120deg, rgba(29, 78, 216, 0.85) 0%, rgba(124, 58, 237, 0.9) 100%);
+  box-shadow: inset 0 -60px 90px rgba(8, 10, 22, 0.38);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.22)),
+    url("https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1800&q=80") center / cover no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.35),
+    0 0 24px rgba(124, 58, 237, 0.5),
+    0 8px 22px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.3px;
+}
+
+.hero p {
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Titre de section plus contrasté sur fond immersif */
+.section-title {
+  color: #f3f4f6;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.38);
+}
+
+/* Cartes pays style moderne (glass + glow subtil) */
+.country-card {
+  background: linear-gradient(160deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.82) 100%);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  animation: cardReveal 0.55s ease both;
+}
+
+.country-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 20px 38px rgba(15, 23, 42, 0.25),
+    0 0 18px rgba(59, 130, 246, 0.35),
+    0 0 26px rgba(124, 58, 237, 0.22);
+}
+
+.country-card img {
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.country-card:hover img {
+  transform: scale(1.05);
+  filter: saturate(1.08) contrast(1.04);
+}
+
+/* Header des pages pays avec overlay sombre pour lisibilite */
+.country-header {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 -45px 80px rgba(0, 0, 0, 0.35);
+}
+
+.country-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.4)),
+    url("https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1800&q=80") center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.country-header h1 {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Panels plus profonds et plus modernes */
+.panel {
+  background: linear-gradient(165deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(248, 250, 252, 0.94) 100%);
+  border: 1px solid rgba(229, 231, 235, 0.7);
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.14),
+    0 2px 8px rgba(15, 23, 42, 0.08);
+  animation: fadeSlide 0.55s ease both;
+}
+
+.panel:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 32px rgba(15, 23, 42, 0.18),
+    0 0 14px rgba(59, 130, 246, 0.15);
+}
+
+/* Video plus mise en valeur */
+.video-wrapper {
+  border-radius: 16px;
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.24),
+    0 0 12px rgba(29, 78, 216, 0.12);
+}
+
+.video-wrapper:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 34px rgba(15, 23, 42, 0.3),
+    0 0 14px rgba(124, 58, 237, 0.2);
+}
+
+/* Cartes artistes avec hover subtil */
+.artist-card {
+  background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.artist-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow:
+    0 14px 24px rgba(15, 23, 42, 0.14),
+    0 0 12px rgba(124, 58, 237, 0.16);
+}
+
+/* Lien retour plus visible au survol */
+.back-link:hover {
+  color: #4338ca;
+  text-shadow: 0 0 10px rgba(67, 56, 202, 0.25);
+}
+
+/* Footer plus moderne et discret */
+footer {
+  margin-top: 0.8rem;
+  color: rgba(229, 231, 235, 0.88);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Animations d'apparition douces */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ajustements mobiles pour conserver la lisibilite */
+@media (max-width: 640px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .hero::before {
+    opacity: 0.34;
+  }
+}
